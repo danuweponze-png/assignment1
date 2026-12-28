@@ -1,29 +1,29 @@
 (() => {
-  const STORAGE_KEY = "resume_data_v2";
+  const STORAGE_KEY = "resume_data_v3";
   const THEME_KEY = "ananya_resume_theme_v1";
   const PHOTO_KEY = "resume_photo_v1";
   const DEFAULT_PHOTO = "assets/profile.jpg";
 
   const DEFAULT_DATA = {
-    name: "Aarav Nair",
+    name: "DHANUSH K R",
     role: "Frontend & Full-Stack Developer",
     status: "Open to 2026 Internships & Graduate Roles",
     tagline: "Engineering student exploring software development, data visualization and computer networks.",
-    email: "aarav.nair.dev@example.com",
-    phone: "+91 98450 01234",
-    location: "Bengaluru, India",
+    email: "krdhanush139@gmail.com",
+    phone: "+91 8073268246",
+    location: "Chitradurga, India",
     nationality: "Indian",
-    dob: "14 August 2005",
-    degree: "B.Tech in Information Science & Engineering",
-    college: "RV Institute of Technology",
-    batch: "2023–2027",
-    cgpa: "8.94",
-    github: "github.com/aaravnair-dev",
-    linkedin: "linkedin.com/in/aaravnair-dev",
+    dob: "13 September 2005",
+    degree: "B.Tech in Computer Science & Engineering",
+    college: "PES Institute Of Technology And Management, Shivamogga",
+    batch: "2025–2028",
+    cgpa: "8.00",
+    github: "github.com/danuweponze-png",
+    linkedin: "",
     objective:
-      "Detail-oriented Information Science undergraduate passionate about building fast, accessible web applications and clean APIs. Seeking a software engineering role where I can turn complex user workflows into calm, reliable digital products while learning from experienced engineering teams.",
+      "Detail-oriented Computer Science undergraduate passionate about building fast, accessible web applications and clean APIs. Seeking a software engineering role where I can turn complex user workflows into calm, reliable digital products while learning from experienced engineering teams.",
     languages: "English, Kannada, Hindi",
-    interests: "UI/UX Prototyping, Web Accessibility, Street Photography, Badminton, Open Source",
+    interests: "Web Accessibility, Street Photography, Badminton, Open Source",
     strengths: "Structured problem-solving, clear technical writing, collaborative design feedback, fast prototyping."
   };
 
@@ -116,6 +116,12 @@
       } else if (state[key] !== undefined) {
         el.textContent = state[key];
       }
+    });
+
+    document.querySelectorAll("[data-optional-field]").forEach((el) => {
+      const key = el.dataset.optionalField;
+      const val = (state[key] || "").trim();
+      el.hidden = !val;
     });
 
     // Render Interests Chips
