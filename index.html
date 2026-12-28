@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Nair — Interactive Resume &amp; Bio-data</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Floating Pill Navigation -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a href="#overview" class="brand" data-view-link="overview" aria-label="Go to Overview">
+        <span class="brand-mark has-photo">
+          <img class="avatar-img" data-photo src="assets/profile.jpg" alt="Profile photo" />
+        </span>
+        <span class="brand-name" data-field="name">Aarav Nair</span>
+      </a>
+
+      <nav class="pill-nav" aria-label="Primary navigation">
+        <span class="pill-indicator" id="pillIndicator" aria-hidden="true"></span>
+        <button class="pill-btn active" type="button" data-view="overview" aria-current="page">
+          Overview
+        </button>
+        <button class="pill-btn" type="button" data-view="resume">
+          Resume
+        </button>
+        <button class="pill-btn" type="button" data-view="biodata">
+          Bio-data
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="editToggle" type="button" title="Customize resume info" aria-label="Customize resume info">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" title="Toggle color theme" aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ==================== VIEW 1: OVERVIEW (BENTO GRID) ==================== -->
+    <section id="view-overview" class="view active" aria-label="Overview">
+      <div class="bento">
+        <!-- Hero Tile -->
+        <article class="card hero-card span-2">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-field="status">Open to 2026 Internships &amp; Graduate Roles</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I&rsquo;m <span class="gradient-text" data-field="name">Aarav Nair</span>.
+          </h1>
+          <p class="hero-lead" data-field="tagline">
+            Engineering student exploring software development, data visualization and computer networks.
+          </p>
+
+          <div class="hero-cta">
+            <button class="btn btn-primary" type="button" data-view-link="resume">
+              <span>Explore Resume</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <button class="btn btn-ghost" type="button" data-view-link="biodata">
+              View Bio-data
+            </button>
+            <button class="btn btn-subtle" type="button" id="copyEmailBtn" title="Copy email address">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              <span data-field="email">aarav.nair.dev@example.com</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Profile Spotlight Tile -->
+        <aside class="card spotlight-card">
+          <div class="spotlight-top">
+            <div class="avatar-badge photo-frame">
+              <img class="avatar-img" data-photo src="assets/profile.jpg" alt="Profile photo of Aarav Nair" />
+            </div>
+            <div class="clock-chip">
+              <span class="clock-label">LOCAL TIME</span>
+              <span class="clock-val" id="liveClock">--:-- IST</span>
+            </div>
+          </div>
+
+          <div class="spotlight-meta">
+            <h2 data-field="role">Frontend &amp; Full-Stack Developer</h2>
+            <p class="muted-line">
+              <span data-field="college">RV Institute of Technology</span> · <span data-field="location">Bengaluru, India</span>
+            </p>
+          </div>
+
+          <div class="tag-row">
+            <span class="chip accent">Web Development</span>
+            <span class="chip">Data Science</span>
+            <span class="chip">Networking</span>
+          </div>
+        </aside>
+
+        <!-- Metric Bento Strip -->
+        <article class="card stat-card">
+          <span class="eyebrow">Academic Score</span>
+          <div class="stat-num" data-field="cgpa">8.94</div>
+          <p class="stat-sub">CGPA · B.Tech (<span data-field="batch">2023–2027</span>)</p>
+        </article>
+
+        <article class="card stat-card">
+          <span class="eyebrow">Hands-on Work</span>
+          <div class="stat-num">12+</div>
+          <p class="stat-sub">Web apps, UI kits &amp; API projects</p>
+        </article>
+
+        <article class="card stat-card">
+          <span class="eyebrow">Core Focus</span>
+          <div class="stat-num stat-text">Full-Stack</div>
+          <p class="stat-sub">Accessible UI · REST APIs · SQL</p>
+        </article>
+
+        <!-- Quick Nav Bento Tiles -->
+        <button class="card nav-tile" type="button" data-view-link="resume">
+          <div class="nav-tile-head">
+            <span class="tile-icon blue" aria-hidden="true">↗</span>
+            <span class="tile-kicker">01 / PROFILE</span>
+          </div>
+          <h3>Interactive Resume</h3>
+          <p>Education timeline, key projects, filterable skills, and one-click PDF export.</p>
+          <span class="tile-foot">Open Resume View &rarr;</span>
+        </button>
+
+        <button class="card nav-tile" type="button" data-view-link="biodata">
+          <div class="nav-tile-head">
+            <span class="tile-icon violet" aria-hidden="true">◎</span>
+            <span class="tile-kicker">02 / PERSONAL</span>
+          </div>
+          <h3>Structured Bio-data</h3>
+          <p>Personal details, languages spoken, academic background, strengths, and contact card.</p>
+          <span class="tile-foot">Open Bio-data View &rarr;</span>
+        </button>
+
+        <article class="card focus-tile">
+          <div class="nav-tile-head">
+            <span class="eyebrow">Skill Snapshot</span>
+            <span class="mono-dim">2026</span>
+          </div>
+          <div class="mini-bars">
+            <div class="mini-bar">
+              <div class="mini-bar-top"><span>Web Development</span><span>92%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="--w: 92%"></div></div>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-top"><span>Data Science</span><span>84%</span></div>
+              <div class="bar-track"><div class="bar-fill bar-violet" style="--w: 84%"></div></div>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-top"><span>Networking</span><span>82%</span></div>
+              <div class="bar-track"><div class="bar-fill bar-emerald" style="--w: 82%"></div></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: RESUME ==================== -->
+    <section id="view-resume" class="view" aria-label="Resume">
+      <div class="view-head">
+        <div class="view-head-id">
+          <div class="resume-avatar photo-frame">
+            <img class="avatar-img" data-photo src="assets/profile.jpg" alt="Profile photo" />
+          </div>
+          <div>
+            <span class="eyebrow">Curriculum Vitae</span>
+            <h2><span data-field="name">Aarav Nair</span> <span class="head-divider">/</span> <span class="head-sub" data-field="role">Frontend &amp; Full-Stack Developer</span></h2>
+          </div>
+        </div>
+        <div class="head-actions no-print">
+          <button class="btn btn-ghost" type="button" id="resumeEditBtn">Edit Info</button>
+          <button class="btn btn-primary" type="button" id="printResumeBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path>
+              <rect x="6" y="14" width="12" height="8" rx="1"></rect>
+            </svg>
+            <span>Print / Save PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Print-only header contact bar -->
+      <div class="print-meta">
+        <span data-field="email">aarav.nair.dev@example.com</span> &bull;
+        <span data-field="phone">+91 98450 01234</span> &bull;
+        <span data-field="location">Bengaluru, India</span> &bull;
+        <span data-field="github">github.com/aaravnair-dev</span>
+      </div>
+
+      <div class="resume-layout">
+        <!-- Main Left Column -->
+        <div class="resume-col-main">
+          <article class="card">
+            <h3 class="section-title">Career Objective</h3>
+            <p class="body-copy" data-field="objective">
+              Detail-oriented Information Science undergraduate passionate about building fast, accessible web applications and clean APIs. Seeking a software engineering role where I can turn complex user workflows into calm, reliable digital products while learning from experienced engineering teams.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 class="section-title">Education</h3>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-head">
+                  <h4 data-field="degree">B.Tech in Information Science &amp; Engineering</h4>
+                  <span class="tl-date" data-field="batch">2023 &ndash; 2027</span>
+                </div>
+                <p class="tl-sub"><span data-field="college">RV Institute of Technology</span>, <span data-field="location">Bengaluru, India</span></p>
+                <p class="tl-note">Current CGPA: <strong data-field="cgpa">8.94</strong> / 10.0 &middot; Relevant coursework: Data Structures, DBMS, OS, Computer Networks.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3 class="section-title">Key Projects</h3>
+            <div class="project-stack">
+              <div class="proj-row">
+                <div class="proj-row-head">
+                  <h4>Office Networking using Cisco Packet Tracer</h4>
+                  <span class="mono-dim">Cisco Packet Tracer &middot; Networking</span>
+                </div>
+                <p>Designed and simulated a multi-department office network topology with structured IP addressing, VLAN segmentation, routing, and connectivity verification.</p>
+              </div>
+              <div class="proj-row">
+                <div class="proj-row-head">
+                  <h4>IPL Data Analysis using Tableau</h4>
+                  <span class="mono-dim">Tableau &middot; Data Visualization</span>
+                </div>
+                <p>Built interactive dashboards analyzing IPL match trends, team performance, top batters and bowlers, and season-wise statistics.</p>
+              </div>
+              <div class="proj-row">
+                <div class="proj-row-head">
+                  <h4>Resume and Registration Websites</h4>
+                  <span class="mono-dim">HTML &middot; CSS &middot; JavaScript</span>
+                </div>
+                <p>Developed responsive personal resume and user registration web pages featuring structured layouts, clean form handling, and interactive UI elements.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sidebar Right Column -->
+        <aside class="resume-col-side">
+          <article class="card">
+            <div class="skills-head">
+              <h3 class="section-title">Technical Skills</h3>
+              <div class="filter-row no-print" role="group" aria-label="Filter skills by category">
+                <button class="filter-pill active" data-filter="all" type="button">All</button>
+                <button class="filter-pill" data-filter="frontend" type="button">Frontend</button>
+                <button class="filter-pill" data-filter="backend" type="button">Backend</button>
+                <button class="filter-pill" data-filter="tools" type="button">Tools</button>
+              </div>
+            </div>
+            <div class="skills-meter-list" id="skillsList"></div>
+          </article>
+
+          <article class="card">
+            <h3 class="section-title">Interests</h3>
+            <div class="tag-row" id="interestsContainer"></div>
+          </article>
+
+          <article class="card">
+            <h3 class="section-title">Contact</h3>
+            <dl class="mini-dl">
+              <div>
+                <dt>Email</dt>
+                <dd data-field="email">aarav.nair.dev@example.com</dd>
+              </div>
+              <div>
+                <dt>Phone</dt>
+                <dd data-field="phone">+91 98450 01234</dd>
+              </div>
+              <div>
+                <dt>GitHub</dt>
+                <dd data-field="github">github.com/aaravnair-dev</dd>
+              </div>
+              <div>
+                <dt>LinkedIn</dt>
+                <dd data-field="linkedin">linkedin.com/in/aaravnair-dev</dd>
+              </div>
+            </dl>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: BIO-DATA ==================== -->
+    <section id="view-biodata" class="view" aria-label="Bio-data">
+      <div class="view-head">
+        <div>
+          <span class="eyebrow">Personal Profile</span>
+          <h2>Bio-data</h2>
+        </div>
+        <div class="head-actions no-print">
+          <button class="btn btn-ghost" type="button" id="biodataEditBtn">Edit Info</button>
+          <button class="btn btn-primary" type="button" id="printBiodataBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path>
+              <rect x="6" y="14" width="12" height="8" rx="1"></rect>
+            </svg>
+            <span>Print / Save PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bio-layout">
+        <!-- Left Identity Card -->
+        <aside class="card bio-side">
+          <div class="avatar-badge lg photo-frame">
+            <img class="avatar-img" data-photo src="assets/profile.jpg" alt="Profile photo of Aarav Nair" />
+          </div>
+          <h3 class="bio-name" data-field="name">Aarav Nair</h3>
+          <p class="bio-role" data-field="role">Frontend &amp; Full-Stack Developer</p>
+          <div class="bio-pill-row">
+            <span class="chip accent" data-field="nationality">Indian</span>
+            <span class="chip" data-field="location">Bengaluru, India</span>
+          </div>
+
+          <div class="bio-lang-box">
+            <span class="eyebrow">Languages Known</span>
+            <div class="lang-list" id="languagesList"></div>
+          </div>
+        </aside>
+
+        <!-- Right Structured Details -->
+        <article class="card bio-main">
+          <h3 class="section-title">Personal &amp; Academic Details</h3>
+          <dl class="bio-grid">
+            <div class="bio-cell">
+              <dt>Full Name</dt>
+              <dd data-field="name">Aarav Nair</dd>
+            </div>
+            <div class="bio-cell">
+              <dt>Date of Birth</dt>
+              <dd data-field="dob">14 August 2005</dd>
+            </div>
+            <div class="bio-cell">
+              <dt>Nationality</dt>
+              <dd data-field="nationality">Indian</dd>
+            </div>
+            <div class="bio-cell">
+              <dt>Location</dt>
+              <dd data-field="location">Bengaluru, India</dd>
+            </div>
+            <div class="bio-cell">
+              <dt>Course / Degree</dt>
+              <dd data-field="degree">B.Tech in Information Science &amp; Engineering</dd>
+            </div>
+            <div class="bio-cell">
+              <dt>College / University</dt>
+              <dd data-field="college">RV Institute of Technology</dd>
+            </div>
+            <div class="bio-cell">
+              <dt>Academic Batch</dt>
+              <dd data-field="batch">2023 &ndash; 2027</dd>
+            </div>
+            <div class="bio-cell">
+              <dt>Current CGPA</dt>
+              <dd><span data-field="cgpa">8.94</span> / 10.0</dd>
+            </div>
+            <div class="bio-cell">
+              <dt>Email Address</dt>
+              <dd data-field="email">aarav.nair.dev@example.com</dd>
+            </div>
+            <div class="bio-cell">
+              <dt>Phone Number</dt>
+              <dd data-field="phone">+91 98450 01234</dd>
+            </div>
+            <div class="bio-cell span-full">
+              <dt>Languages</dt>
+              <dd data-field="languages">English, Kannada, Hindi</dd>
+            </div>
+            <div class="bio-cell span-full">
+              <dt>Interests &amp; Hobbies</dt>
+              <dd data-field="interests">UI/UX Prototyping, Web Accessibility, Street Photography, Badminton, Open Source</dd>
+            </div>
+            <div class="bio-cell span-full">
+              <dt>Core Strengths</dt>
+              <dd data-field="strengths">Structured problem-solving, clear technical writing, collaborative design feedback, fast prototyping.</dd>
+            </div>
+            <div class="bio-cell span-full">
+              <dt>Declaration</dt>
+              <dd>I hereby declare that the information provided above is accurate and up to date to the best of my knowledge.</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; <span id="year">2026</span> <span data-field="name">Aarav Nair</span> &middot; Built with HTML, CSS &amp; JS</span>
+      <span class="footer-tip no-print">Tip: Click the <strong>pencil icon</strong> above to swap in your own details live.</span>
+    </div>
+  </footer>
+
+  <!-- ==================== LIVE CUSTOMIZE DRAWER ==================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer no-print" id="editDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">Live Editor</span>
+        <h3 id="drawerTitle">Customize Your Resume</h3>
+      </div>
+      <button class="icon-btn" id="drawerClose" type="button" aria-label="Close editor">&times;</button>
+    </div>
+
+    <form class="drawer-body" id="editForm">
+      <div class="drawer-scroll">
+        <p class="drawer-hint">Changes update instantly across Overview, Resume, and Bio-data, and are saved in your browser.</p>
+
+        <div class="photo-editor">
+          <div class="photo-editor-preview photo-frame">
+            <img class="avatar-img" data-photo src="assets/profile.jpg" alt="Current profile photo" />
+          </div>
+          <div class="photo-editor-controls">
+            <span class="photo-editor-title">Profile Photo</span>
+            <div class="photo-editor-btns">
+              <label class="btn btn-ghost btn-sm file-btn">
+                Upload New
+                <input id="photoInput" type="file" accept="image/*" hidden />
+              </label>
+              <button class="btn btn-subtle btn-sm" id="resetPhotoBtn" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label>Full Name
+            <input name="name" type="text" required />
+          </label>
+          <label>Role / Headline
+            <input name="role" type="text" />
+          </label>
+          <label class="span-full">Hero Tagline
+            <textarea name="tagline" rows="3"></textarea>
+          </label>
+          <label>Availability Status
+            <input name="status" type="text" />
+          </label>
+          <label>Date of Birth
+            <input name="dob" type="text" />
+          </label>
+          <label>Email
+            <input name="email" type="email" />
+          </label>
+          <label>Phone
+            <input name="phone" type="text" />
+          </label>
+          <label>Location
+            <input name="location" type="text" />
+          </label>
+          <label>Nationality
+            <input name="nationality" type="text" />
+          </label>
+          <label class="span-full">Degree / Course
+            <input name="degree" type="text" />
+          </label>
+          <label>College / University
+            <input name="college" type="text" />
+          </label>
+          <label>Batch &amp; CGPA
+            <div class="split-inputs">
+              <input name="batch" type="text" placeholder="2023–2027" />
+              <input name="cgpa" type="text" placeholder="8.94" />
+            </div>
+          </label>
+          <label>GitHub Handle / URL
+            <input name="github" type="text" />
+          </label>
+          <label>LinkedIn URL
+            <input name="linkedin" type="text" />
+          </label>
+          <label class="span-full">Career Objective
+            <textarea name="objective" rows="3"></textarea>
+          </label>
+          <label class="span-full">Languages (comma-separated)
+            <input name="languages" type="text" />
+          </label>
+          <label class="span-full">Interests (comma-separated)
+            <input name="interests" type="text" />
+          </label>
+          <label class="span-full">Core Strengths
+            <textarea name="strengths" rows="2"></textarea>
+          </label>
+        </div>
+      </div>
+
+      <div class="drawer-actions">
+        <button class="btn btn-ghost" type="button" id="resetBtn">Reset Sample</button>
+        <button class="btn btn-primary" type="submit">Save &amp; Apply</button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
